@@ -4,9 +4,11 @@ using RestaurantPos.Api.Data;
 using RestaurantPos.Api.Models;
 using RestaurantPos.Api.DTOs;
 using Npgsql;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RestaurantPos.Api.Controllers;
 
+[Authorize(Roles = "Cashier,Manager")]
 [ApiController]
 [Route("api/categories")]
 public class CategoriesController : ControllerBase
@@ -57,6 +59,7 @@ public class CategoriesController : ControllerBase
     //Create a new Category.
 
     [HttpPost]
+    [Authorize(Roles = "Manager")]
 public async Task<IActionResult> CreateCategory(
     CreateCategoryRequest request)
     {
@@ -88,6 +91,7 @@ public async Task<IActionResult> CreateCategory(
 
     //update the existing record.
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Manager")]
 public async Task<IActionResult> UpdateCategory(
     int id, CreateCategoryRequest request)
     {
@@ -116,6 +120,7 @@ public async Task<IActionResult> UpdateCategory(
 
     //Delete the Record
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Manager")]
 public async Task<IActionResult> DeleteCategory(int id)
     {
         var category = await _context.Categories.FindAsync(id);

@@ -62,3 +62,12 @@ export interface ReportSummary {
   averageOrderValue: number
   topProducts: TopProduct[]
 }
+
+export type UserRole = 'Cashier' | 'Kitchen' | 'Manager'
+
+export interface AuthSession {
+  token: string
+  username: string
+  role: UserRole
+  expiresAtUtc: string
+}

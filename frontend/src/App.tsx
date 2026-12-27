@@ -1,3 +1,5 @@
+import type { AuthSession } from './types'
+import MenuManagement from './MenuManagement'
 import Dashboard from './Dashboard'
 import OrderHistory from './OrderHistory'
 import KitchenDisplay from './KitchenDisplay'
@@ -18,8 +20,31 @@ const money = (amount: number) =>
     currency: 'CAD'
   }).format(amount)
 
-function App() {
-  const [view, setView] = useState<'pos' | 'kitchen' | 'history' | 'dashboard'>('pos')
+function App({
+  session,
+  onLogout
+}: {
+  session: AuthSession
+  onLogout: () => void
+}) {
+  //const [view, setView] = useState<'pos' | 'kitchen' | 'history' | 'dashboard' | 'menu'>('pos')
+  const [view, setView] = useState<
+  'pos' | 'kitchen' | 'history' | 'dashboard' | 'menu'
+> (
+  session.role === 'Kitchen' ? 'kitchen' : 'pos'
+  )
+
+  const canUsePos =
+  session.role === 'Cashier' ||
+  session.role === 'Manager'
+
+  const canUseKitchen =
+  session.role === 'Kitchen' ||
+  session.role === 'Manager'
+
+  const canManage =
+  session.role === 'Manager'
+
   const [categories, setCategories] = useState<Category[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [cart, setCart] = useState<CartItem[]>([])
@@ -159,33 +184,67 @@ function App() {
       <header className="topbar">
         <h1>Restaurant POS Lite</h1>
 
-        <nav className="top-nav">
+        
+      <nav className="top-nav">
+        {canUsePos && (
           <button
             className={view === 'pos' ? 'selected' : ''}
             onClick={() => setView('pos')}
           >
             Point of Sale
           </button>
+        )}
 
-        <button
+        {canUseKitchen && (
+          <button
             className={view === 'kitchen' ? 'selected' : ''}
             onClick={() => setView('kitchen')}
           >
             Kitchen Display
           </button>
+        )}
+
+        {canUsePos && (
           <button
-          className={view === 'history' ? 'selected' : ''}
-          onClick={() => setView('history')}
+            className={view === 'history' ? 'selected' : ''}
+            onClick={() => setView('history')}
           >
             Order History
-        </button>
+          </button>
+        )}
+
+        {canManage && (
+          <button
+            className={view === 'dashboard' ? 'selected' : ''}
+            onClick={() => setView('dashboard')}
+          >
+            Dashboard
+          </button>
+        )}
+
+        {canManage && (
+          <button
+            className={view === 'menu' ? 'selected' : ''}
+            onClick={() => setView('menu')}
+          >
+            Menu Management
+          </button>
+        )}
+      </nav>
+
+        <div className="session-controls">
+        <div>
+          <strong>{session.username}</strong>
+          <span>{session.role}</span>
+        </div>
+
         <button
-          className={view === 'dashboard' ? 'selected' : ''}
-          onClick={() => setView('dashboard')}
+          className="logout-button"
+          onClick={onLogout}
         >
-          Dashboard
+          Logout
         </button>
-        </nav>
+      </div>
       </header>
 
       {view === 'pos' ? (
@@ -349,8 +408,10 @@ function App() {
   <KitchenDisplay />
 ) : view === 'history' ? (
   <OrderHistory />
-) : (
+) : view === 'dashboard' ? (
   <Dashboard />
+) : (
+  <MenuManagement />
 )}
     </>
   )

@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RestaurantPos.Api.Data;
 using RestaurantPos.Api.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RestaurantPos.Api.Controllers;
 
+[Authorize(Roles = "Manager")]
 [ApiController]
 [Route("api/reports")]
 public class ReportsController : ControllerBase

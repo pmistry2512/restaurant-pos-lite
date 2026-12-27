@@ -4,11 +4,13 @@ using RestaurantPos.Api.Data;
 using RestaurantPos.Api.Models;
 using RestaurantPos.Api.DTOs;
 using Npgsql;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RestaurantPos.Api.Controllers;
 
 [ApiController]
 [Route("api/products")]
+[Authorize(Roles = "Cashier,Manager")]
 public class ProductsController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -72,6 +74,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> CreateProduct(
         ProductRequest request)
     {
@@ -112,6 +115,7 @@ public class ProductsController : ControllerBase
 
     //update the existing product 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> UpdateProduct(
         int id, ProductRequest request)
     {
@@ -141,6 +145,7 @@ public class ProductsController : ControllerBase
     }
 
         [HttpPatch("{id:int}/availability")]
+        [Authorize(Roles = "Manager")]
     public async Task<IActionResult> UpdateAvailability(
     int id, UpdateAvailabilityRequest request)
     {
@@ -160,6 +165,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Manager")]
 public async Task<IActionResult> DeleteProduct(int id)
     {
         var product = await _context.Products.FindAsync(id);

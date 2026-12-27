@@ -3,11 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantPos.Api.Data;
 using RestaurantPos.Api.Models;
 using RestaurantPos.Api.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RestaurantPos.Api.Controllers;
 
 [ApiController]
 [Route("api/orders")]
+[Authorize(Roles = "Cashier,Kitchen,Manager")]
 public class OrdersController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -19,6 +21,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [Authorize(Roles = "Cashier,Manager")]
     public async Task<IActionResult> GetOrder(int id)
     {
         var order = await _context.Orders
@@ -33,6 +36,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Cashier,Manager")]
     public async Task<IActionResult> CreateOrder(
         CreateOrderRequest request)
     {
@@ -152,6 +156,12 @@ public class OrdersController : ControllerBase
         if (limit < 1 || limit > 100)
             return BadRequest("Limit must be between 1 and 100.");
 
+        if (User.IsInRole("Kitchen") &&
+             (activeOnly != true || !string.IsNullOrWhiteSpace(status)))
+{
+        return Forbid();
+}
+
         IQueryable<Order> query =
             _context.Orders.AsNoTracking();
 
@@ -190,6 +200,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpPatch("{id:int}/status")]
+    [Authorize(Roles = "Kitchen,Manager")]
     public async Task<IActionResult> UpdateOrderStatus(
         int id, UpdateOrderStatusRequest request)
     {

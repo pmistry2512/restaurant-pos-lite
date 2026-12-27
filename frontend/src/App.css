@@ -580,3 +580,212 @@ button:disabled {
     flex-wrap: wrap;
   }
 }
+
+.management-page {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.management-panel {
+  background: white;
+  border: 1px solid #e0e5e2;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.management-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.management-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.management-form input,
+.management-form select {
+  padding: 10px;
+  border: 1px solid #d6ded9;
+  border-radius: 6px;
+  min-width: 150px;
+}
+
+.management-form .availability-checkbox {
+  flex-direction: row;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.availability-checkbox input {
+  min-width: auto;
+}
+
+.management-page button {
+  background: #153d39;
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.management-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.management-table-wrapper {
+  overflow-x: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.management-table th,
+.management-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e5e9e6;
+}
+
+.management-table th {
+  background: #f3f6f4;
+  font-size: 14px;
+}
+
+.management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-available,
+.management-success {
+  color: #166534;
+}
+
+.product-unavailable {
+  color: #92400e;
+}
+
+.management-page .delete-product {
+  background: #b91c1c;
+}
+
+.management-error {
+  color: #b91c1c;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f1f4f2;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #dce5df;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.login-card h1 {
+  color: #153d39;
+  text-align: center;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #66736d;
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d6ded9;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.login-card button {
+  background: #153d39;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  color: #b91c1c;
+  font-size: 14px;
+  margin: 0;
+}
+
+.session-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.session-controls div {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.session-controls span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.logout-button {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff80;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
